@@ -1,0 +1,45 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Orange Refurbished Monitor",
+        "description": "Pas de instellingen aan. De monitor kan ook via het dashboard worden bediend.",
+        "data": {
+          "notify": "Meldingsapparaat",
+          "notify_enabled": "Pushmeldingen aan",
+          "scene": "Scene",
+          "scene_enabled": "Scene activeren",
+          "interval": "Controle-interval (seconden)",
+          "models": "Te controleren modellen"
+        }
+      }
+    },
+    "error": {
+      "invalid_notify": "Kies een meldingsapparaat.",
+      "invalid_scene": "Kies een scene."
+    },
+    "abort": {
+      "already_configured": "Al ingesteld"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Orange Refurbished Monitor",
+        "description": "Pas de instellingen aan. De monitor kan ook via het dashboard worden bediend.",
+        "data": {
+          "notify": "Meldingsapparaat",
+          "notify_enabled": "Pushmeldingen aan",
+          "scene": "Scene",
+          "scene_enabled": "Scene activeren",
+          "interval": "Controle-interval (seconden)",
+          "models": "Te controleren modellen"
+        }
+      }
+    },
+    "error": {
+      "invalid_notify": "Kies een meldingsapparaat.",
+      "invalid_scene": "Kies een scene."
+    }
+  }
+}

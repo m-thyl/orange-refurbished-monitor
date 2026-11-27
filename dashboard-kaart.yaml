@@ -1,0 +1,90 @@
+type: vertical-stack
+cards:
+  - type: entities
+    title: Orange Refurbished Monitor
+    show_header_toggle: false
+    entities:
+      - entity: switch.orange_refurbished_monitor
+        name: Automatisch controleren
+      - entity: sensor.orange_refurbished_monitor_status
+        name: Status
+      - entity: button.orange_refurbished_monitor_check
+        name: Nu controleren
+      - entity: button.orange_refurbished_monitor_reset
+        name: Reset / direct opnieuw proberen
+      - entity: button.orange_refurbished_monitor_test
+        name: Test iPhone-melding
+      - entity: button.orange_refurbished_monitor_live_test
+        name: Test volledige voorraadmonitor
+  - type: markdown
+    content: >-
+      {% set e = 'sensor.orange_refurbished_monitor_status' %}
+
+      **Live-test: {{ state_attr(e, 'live_test_status') or 'Nog niet getest' }}**
+
+      {% if state_attr(e, 'live_test_at') %} Laatste test: {{ as_local(as_datetime(state_attr(e, 'live_test_at'))).strftime('%d/%m %H:%M:%S') }}{% endif %}
+
+      {% if state_attr(e, 'live_test_url') %} Testproduct: [{{ state_attr(e, 'live_test_product') }}]({{ state_attr(e, 'live_test_url') }}){% endif %}
+
+      Push: {{ state_attr(e, 'live_test_push') or '—' }} · Scene: {{ state_attr(e, 'live_test_scene') or '—' }}
+
+      {{ state_attr(e, 'live_test_detail') or '' }}
+  - type: entities
+    title: Meldingen en interval
+    show_header_toggle: false
+    entities:
+      - entity: switch.orange_refurbished_monitor_notify_enabled
+        name: Pushmeldingen
+      - entity: select.orange_refurbished_monitor_notify
+        name: Meldingsapparaat
+      - entity: switch.orange_refurbished_monitor_scene_enabled
+        name: Scene activeren
+      - entity: select.orange_refurbished_monitor_scene
+        name: Scene
+      - entity: number.orange_refurbished_monitor_interval
+        name: Controle-interval (s)
+  - type: entities
+    title: Te monitoren consoles
+    show_header_toggle: false
+    entities:
+      - entity: switch.orange_refurbished_monitor_ps5_slim
+        name: PS5 Slim 1TB
+      - entity: switch.orange_refurbished_monitor_ps5_slim_digital_1tb
+        name: PS5 Slim Digital 1TB
+      - entity: switch.orange_refurbished_monitor_ps5_slim_digital_825gb
+        name: PS5 Slim Digital 825GB
+      - entity: switch.orange_refurbished_monitor_ps5
+        name: PS5 825GB
+      - entity: switch.orange_refurbished_monitor_xbox_series_x
+        name: Xbox Series X 1TB (disc)
+  - type: markdown
+    content: >-
+      {% set e = 'sensor.orange_refurbished_monitor_status' %}
+
+      **{{ state_attr(e, 'detail') or 'Nog geen gegevens' }}**
+
+      Laatste controle: {{ as_local(as_datetime(state_attr(e, 'last_check'))).strftime('%d/%m %H:%M:%S') if state_attr(e, 'last_check') else '—' }}
+
+      Laatste succes: {{ as_local(as_datetime(state_attr(e, 'last_success'))).strftime('%d/%m %H:%M:%S') if state_attr(e, 'last_success') else '—' }}
+
+      Volgende controle: {{ as_local(as_datetime(state_attr(e, 'next_check'))).strftime('%d/%m %H:%M:%S') if state_attr(e, 'next_check') else '—' }}
+
+      Controles: {{ state_attr(e, 'checks') or 0 }} · Fouten: {{ state_attr(e, 'errors') or 0 }}
+
+      Wachtende push: {{ state_attr(e, 'pending_notify') or 0 }} · Scènes: {{ state_attr(e, 'pending_scene') or 0 }}
+
+      {% if state_attr(e, 'notification_error') %}**Meldingsfout:** {{ state_attr(e, 'notification_error') }}{% endif %}
+
+      {% if state_attr(e, 'test_error') %}**Testfout:** {{ state_attr(e, 'test_error') }}{% endif %}
+
+      {% for p in state_attr(e, 'available_products') or [] %}
+
+      [{{ p.name }}]({{ p.url }}) (laatst succesvol gecontroleerde voorraad)
+
+      {% endfor %}
+
+      {% if state_attr(e, 'product_url') %}
+
+      Laatst gevonden: [{{ state_attr(e, 'last_product') }}]({{ state_attr(e, 'product_url') }})
+
+      {% endif %}

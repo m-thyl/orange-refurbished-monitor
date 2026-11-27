@@ -1,0 +1,45 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Orange Refurbished Monitor",
+        "description": "Configure the monitor. Dashboard controls are also available.",
+        "data": {
+          "notify": "Notification device",
+          "notify_enabled": "Push notifications enabled",
+          "scene": "Scene",
+          "scene_enabled": "Activate scene",
+          "interval": "Polling interval (seconds)",
+          "models": "Models to monitor"
+        }
+      }
+    },
+    "error": {
+      "invalid_notify": "Choose a notification device.",
+      "invalid_scene": "Choose a scene."
+    },
+    "abort": {
+      "already_configured": "Already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Orange Refurbished Monitor",
+        "description": "Configure the monitor. Dashboard controls are also available.",
+        "data": {
+          "notify": "Notification device",
+          "notify_enabled": "Push notifications enabled",
+          "scene": "Scene",
+          "scene_enabled": "Activate scene",
+          "interval": "Polling interval (seconds)",
+          "models": "Models to monitor"
+        }
+      }
+    },
+    "error": {
+      "invalid_notify": "Choose a notification device.",
+      "invalid_scene": "Choose a scene."
+    }
+  }
+}
